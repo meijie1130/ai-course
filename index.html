@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 启蒙课程大纲 | 青少年人工智能素养课</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans SC"', 'PingFang SC', 'Microsoft YaHei', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --primary: #F59E0B;
+      --primary-light: #FEF3C7;
+      --primary-dark: #D97706;
+      --secondary: #3B82F6;
+      --secondary-light: #DBEAFE;
+      --accent: #10B981;
+      --accent-light: #D1FAE5;
+      --bg-gradient-start: #FFFBEB;
+      --bg-gradient-end: #FEF3C7;
+      --card-bg: rgba(255, 255, 255, 0.85);
+      --card-border: rgba(245, 158, 11, 0.15);
+      --text-main: #1E293B;
+      --text-sub: #64748B;
+      --hero-gradient: linear-gradient(135deg, #F59E0B 0%, #F97316 50%, #EF4444 100%);
+      --quote-border: #F59E0B;
+      --quote-bg: rgba(245, 158, 11, 0.06);
+      --shadow-color: rgba(245, 158, 11, 0.2);
+      --tag-bg: rgba(59, 130, 246, 0.1);
+      --tag-text: #2563EB;
+    }
+
+    [data-theme="secondary"] {
+      --primary: #4F46E5;
+      --primary-light: #E0E7FF;
+      --primary-dark: #4338CA;
+      --secondary: #0EA5E9;
+      --secondary-light: #E0F2FE;
+      --accent: #7C3AED;
+      --accent-light: #EDE9FE;
+      --bg-gradient-start: #EEF2FF;
+      --bg-gradient-end: #E0E7FF;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-border: rgba(79, 70, 229, 0.12);
+      --text-main: #1E293B;
+      --text-sub: #64748B;
+      --hero-gradient: linear-gradient(135deg, #4F46E5 0%, #7C3AED 50%, #0EA5E9 100%);
+      --quote-border: #4F46E5;
+      --quote-bg: rgba(79, 70, 229, 0.06);
+      --shadow-color: rgba(79, 70, 229, 0.2);
+      --tag-bg: rgba(14, 165, 233, 0.1);
+      --tag-text: #0284C7;
+    }
+
+    * {
+      transition: background-color 0.4s ease, border-color 0.4s ease, color 0.3s ease, box-shadow 0.4s ease;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: linear-gradient(180deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+      min-height: 100vh;
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--hero-gradient);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.5;
+    }
+
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+      50% { transform: translateY(-20px) scale(1.1); opacity: 0.6; }
+    }
+
+    /* Tab */
+    .tab-btn {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tab-btn.active {
+      background: white;
+      color: var(--primary-dark);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .tab-btn:not(.active) {
+      background: rgba(255,255,255,0.2);
+      color: white;
+    }
+
+    .tab-btn:not(.active):hover {
+      background: rgba(255,255,255,0.35);
+    }
+
+    /* Cards */
+    .course-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      box-shadow: 0 4px 24px var(--shadow-color);
+      overflow: hidden;
+    }
+
+    .course-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px var(--shadow-color);
+    }
+
+    .lesson-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      box-shadow: 0 2px 16px var(--shadow-color);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .lesson-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px var(--shadow-color);
+    }
+
+    .lesson-header {
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--secondary-light) 100%);
+    }
+
+    /* Expand animation */
+    .lesson-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), padding 0.4s ease, opacity 0.3s ease;
+      opacity: 0;
+    }
+
+    .lesson-card.expanded .lesson-body {
+      max-height: 1200px;
+      opacity: 1;
+    }
+
+    .lesson-card.expanded .expand-icon {
+      transform: rotate(180deg);
+    }
+
+    .expand-icon {
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Quote / Annotation */
+    .annotation {
+      border-left: 4px solid var(--quote-border);
+      background: var(--quote-bg);
+      border-radius: 0 12px 12px 0;
+      position: relative;
+    }
+
+    .annotation::before {
+      content: '"';
+      position: absolute;
+      top: -8px;
+      left: 8px;
+      font-size: 48px;
+      color: var(--quote-border);
+      opacity: 0.25;
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+
+    /* Tags */
+    .tool-tag {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Time allocation bar */
+    .time-bar {
+      height: 8px;
+      border-radius: 4px;
+      background: #E2E8F0;
+      overflow: hidden;
+    }
+
+    .time-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+    }
+
+    /* Section fade in */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-in {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+    .delay-5 { animation-delay: 0.5s; }
+
+    /* Print */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; }
+      .lesson-body { max-height: none !important; opacity: 1 !important; }
+      .course-card, .lesson-card { box-shadow: none !important; border: 1px solid #ddd !important; break-inside: avoid; }
+      .hero { background: white !important; color: black !important; }
+      .hero h1, .hero p { color: black !important; }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+
+    /* Pulse animation for live feel */
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    .pulse-dot {
+      animation: softPulse 2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body data-theme="primary">
+
+  <!-- Hero -->
+  <section class="hero relative text-white py-16 md:py-24 px-4">
+    <div class="hero-particles">
+      <div class="particle w-16 h-16 top-10 left-[10%]" style="animation-delay:0s"></div>
+      <div class="particle w-24 h-24 top-20 right-[15%]" style="animation-delay:1s"></div>
+      <div class="particle w-12 h-12 bottom-10 left-[30%]" style="animation-delay:2s"></div>
+      <div class="particle w-20 h-20 bottom-20 right-[25%]" style="animation-delay:3s"></div>
+      <div class="particle w-10 h-10 top-1/2 left-[5%]" style="animation-delay:1.5s"></div>
+      <div class="particle w-14 h-14 top-1/3 right-[8%]" style="animation-delay:2.5s"></div>
+    </div>
+    <div class="max-w-5xl mx-auto text-center relative z-10">
+      <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-5 py-2 mb-6 text-sm font-medium">
+        <span class="w-2 h-2 rounded-full bg-white pulse-dot"></span>
+        面向 9-15 岁青少年 · 10 课时 · 每课 2 小时
+      </div>
+      <h1 class="text-4xl md:text-6xl font-black mb-4 tracking-tight" style="text-shadow: 0 2px 20px rgba(0,0,0,0.15);">
+        AI 启蒙课程大纲
+      </h1>
+      <p class="text-lg md:text-xl opacity-90 max-w-2xl mx-auto mb-10 font-light">
+        认识人工智能，玩转智能工具，在动手实践中开启未来科技之旅
+      </p>
+
+      <!-- Tabs -->
+      <div class="inline-flex bg-black/20 backdrop-blur-md rounded-2xl p-1.5 gap-1 no-print">
+        <button class="tab-btn active px-8 py-3 rounded-xl font-semibold text-base transition-all duration-300" onclick="switchTab('primary')" id="tab-primary">
+          🎨 小学生版 · 9-12岁
+        </button>
+        <button class="tab-btn px-8 py-3 rounded-xl font-semibold text-base transition-all duration-300" onclick="switchTab('secondary')" id="tab-secondary">
+          🚀 中学生版 · 13-15岁
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-4 py-12">
+
+    <!-- ===== PRIMARY SCHOOL ===== -->
+    <div id="content-primary">
+      <!-- Overview Card -->
+      <div class="course-card p-8 mb-10 animate-in">
+        <div class="flex flex-col md:flex-row gap-8 items-start">
+          <div class="flex-1">
+            <h2 class="text-2xl font-bold mb-3 flex items-center gap-2">
+              <span class="text-3xl">🎨</span> 小学生版课程总览
+            </h2>
+            <p class="text-gray-600 mb-4 leading-relaxed">
+              面向 9-12 岁小学生，用生动有趣的方式认识 AI。课程以"玩中学"为核心理念，每节课结合一款主流 AI 工具，让孩子们在动手操作中理解人工智能的基本概念，感受科技的魅力。
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="tool-tag">🤖 ChatGPT / 豆包</span>
+              <span class="tool-tag">🎨 即梦 / 通义万相</span>
+              <span class="tool-tag">🎵 Suno / 天工音乐</span>
+              <span class="tool-tag">📊 Kimi / WPS AI</span>
+              <span class="tool-tag">🎬 可灵 / 剪映 AI</span>
+              <span class="tool-tag">📷 通义千问视觉</span>
+            </div>
+          </div>
+          <div class="md:w-64 flex-shrink-0 grid grid-cols-2 gap-3">
+            <div class="bg-amber-50 rounded-xl p-4 text-center border border-amber-100">
+              <div class="text-3xl font-black text-amber-600">10</div>
+              <div class="text-sm text-gray-500 mt-1">总课时</div>
+            </div>
+            <div class="bg-blue-50 rounded-xl p-4 text-center border border-blue-100">
+              <div class="text-3xl font-black text-blue-600">20</div>
+              <div class="text-sm text-gray-500 mt-1">总时长(小时)</div>
+            </div>
+            <div class="bg-green-50 rounded-xl p-4 text-center border border-green-100">
+              <div class="text-3xl font-black text-green-600">8+</div>
+              <div class="text-sm text-gray-500 mt-1">AI 工具</div>
+            </div>
+            <div class="bg-purple-50 rounded-xl p-4 text-center border border-purple-100">
+              <div class="text-3xl font-black text-purple-600">100%</div>
+              <div class="text-sm text-gray-500 mt-1">动手实践</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lessons -->
+      <div class="space-y-5">
+
+        <!-- Lesson 1 -->
+        <div class="lesson-card animate-in delay-1" onclick="toggleLesson(this)">
+          <div class="lesson-header px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-xl bg-white/80 flex items-center justify-center text-xl font-black text-amber-600 shadow-sm">01</span>
+              <div>
+                <h3 class="text-lg font-bold">AI 是什么？—— 生活中的小帮手</h3>
+                <p class="text-sm opacity-70">认识人工智能 · 生活中的 AI 应用</p>
+              </div>
+            </div>
+            <svg class="expand-icon w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </div>
+          <div class="lesson-body px-6">
+            <div class="pb-6 pt-2">
+              <div class="mb-4">
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="font-medium text-gray-700">⏱ 时间分配</span>
+                  <span class="text-gray-500">理论 45min + 实践 75min</span>
+                </div>
+                <div class="time-bar"><div class="time-fill" style="width:37.5%"></div></div>
+              </div>
+              <div class="grid md:grid-cols-2 gap-4 mb-4">
+                <div class="bg-gray-50 rounded-xl p-4">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2">📚 内容概要</h4>
+                  <ul class="text-sm text-gray-600 space-y-1.5">
+                    <li>• 什么是人工智能？用"会学习的机器"来比喻</li>
+                    <li>• 生活中的 AI：语音助手、拍照识物、推荐视频</li>
+                    <li>• AI 的三个超能力：看、听、说</li>
+                    <li>• 小组讨论：我身边的 AI 产品</li>
+                  </ul>
+                </div>
+                <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-4 border border-amber-100">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2 text-amber-700">🛠 动手实践</h4>
+                  <div class="space-y-2">
+                    <div class="flex items-start gap-2">
+                      <span class="tool-tag mt-0.5">🤖 豆包 / ChatGPT</span>
+                    </div>
+                    <p class="text-sm text-gray-700">和 AI 进行第一次对话！向 AI 介绍自己，问它三个关于 AI 的问题，然后让 AI 用一句话总结"什么是人工智能"。</p>
+                  </div>
+                </div>
+              </div>
+              <div class="annotation p-4 rounded-r-xl">
+                <p class="text-sm text-gray-700 pl-6 relative z-10">
+                  <strong>🧒 小朋友说：</strong>"原来 Siri 和天猫精灵都是 AI 呀！我问了豆包'你会做梦吗'，它说不会但会帮我想故事，好有趣！"
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lesson 2 -->
+        <div class="lesson-card animate-in delay-2" onclick="toggleLesson(this)">
+          <div class="lesson-header px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-xl bg-white/80 flex items-center justify-center text-xl font-black text-amber-600 shadow-sm">02</span>
+              <div>
+                <h3 class="text-lg font-bold">和 AI 聊聊天 —— 智能对话初体验</h3>
+                <p class="text-sm opacity-70">对话式 AI · 提问的艺术</p>
+              </div>
+            </div>
+            <svg class="expand-icon w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </div>
+          <div class="lesson-body px-6">
+            <div class="pb-6 pt-2">
+              <div class="mb-4">
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="font-medium text-gray-700">⏱ 时间分配</span>
+                  <span class="text-gray-500">理论 40min + 实践 80min</span>
+                </div>
+                <div class="time-bar"><div class="time-fill" style="width:40%"></div></div>
+              </div>
+              <div class="grid md:grid-cols-2 gap-4 mb-4">
+                <div class="bg-gray-50 rounded-xl p-4">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2">📚 内容概要</h4>
+                  <ul class="text-sm text-gray-600 space-y-1.5">
+                    <li>• 对话式 AI 是怎么听懂我说话的？</li>
+                    <li>• 好问题 vs 坏问题：怎么问才能问到点子上</li>
+                    <li>• 角色扮演：让 AI 变成科学家、诗人、导游</li>
+                    <li>• 安全小贴士：哪些话不能跟 AI 说</li>
+                  </ul>
+                </div>
+                <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-4 border border-amber-100">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2 text-amber-700">🛠 动手实践</h4>
+                  <div class="space-y-2">
+                    <div class="flex items-start gap-2">
+                      <span class="tool-tag mt-0.5">🤖 ChatGPT / 文心一言</span>
+                    </div>
+                    <p class="text-sm text-gray-700">挑战任务：①让 AI 扮演"恐龙专家"回答你三个问题 ②用不同方式问同一个问题，对比答案 ③让 AI 给你出一个谜语，你猜完再让它揭晓答案。</p>
+                  </div>
+                </div>
+              </div>
+              <div class="annotation p-4 rounded-r-xl">
+                <p class="text-sm text-gray-700 pl-6 relative z-10">
+                  <strong>🧒 小朋友说：</strong>"我发现如果问'恐龙为什么灭绝'答案好长，但问'用三句话说恐龙灭绝'就清楚多了！AI 还会出谜语，我猜错了它也不生气~"
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lesson 3 -->
+        <div class="lesson-card animate-in delay-3" onclick="toggleLesson(this)">
+          <div class="lesson-header px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-xl bg-white/80 flex items-center justify-center text-xl font-black text-amber-600 shadow-sm">03</span>
+              <div>
+                <h3 class="text-lg font-bold">AI 小画家 —— 用文字画出梦想</h3>
+                <p class="text-sm opacity-70">文生图原理 · 图像生成 AI</p>
+              </div>
+            </div>
+            <svg class="expand-icon w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </div>
+          <div class="lesson-body px-6">
+            <div class="pb-6 pt-2">
+              <div class="mb-4">
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="font-medium text-gray-700">⏱ 时间分配</span>
+                  <span class="text-gray-500">理论 35min + 实践 85min</span>
+                </div>
+                <div class="time-bar"><div class="time-fill" style="width:42%"></div></div>
+              </div>
+              <div class="grid md:grid-cols-2 gap-4 mb-4">
+                <div class="bg-gray-50 rounded-xl p-4">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2">📚 内容概要</h4>
+                  <ul class="text-sm text-gray-600 space-y-1.5">
+                    <li>• AI 怎么"看"懂文字并画出图？</li>
+                    <li>• 提示词魔法：描述得越清楚，画得越好</li>
+                    <li>• 风格探索：油画、水彩、卡通、像素风</li>
+                    <li>• AI 画画的边界：它不会画什么？</li>
+                  </ul>
+                </div>
+                <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-4 border border-amber-100">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2 text-amber-700">🛠 动手实践</h4>
+                  <div class="space-y-2">
+                    <div class="flex items-start gap-2">
+                      <span class="tool-tag mt-0.5">🎨 即梦 / 通义万相</span>
+                    </div>
+                    <p class="text-sm text-gray-700">创作任务：①画一张"会飞的小猫在彩虹上散步" ②用同一句话尝试三种不同风格 ③画一张"未来的学校"并给同学讲述你的设计想法。</p>
+                  </div>
+                </div>
+              </div>
+              <div class="annotation p-4 rounded-r-xl">
+                <p class="text-sm text-gray-700 pl-6 relative z-10">
+                  <strong>🧒 小朋友说：</strong>"我写了'一只穿宇航服的兔子在月球吃胡萝卜'，AI 真的画出来了！但是多手多脚的时候好搞笑。我发现加'高清''可爱'这些词图会更好看！"
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lesson 4 -->
+        <div class="lesson-card animate-in delay-4" onclick="toggleLesson(this)">
+          <div class="lesson-header px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-xl bg-white/80 flex items-center justify-center text-xl font-black text-amber-600 shadow-sm">04</span>
+              <div>
+                <h3 class="text-lg font-bold">AI 帮我讲故事 —— 创意写作助手</h3>
+                <p class="text-sm opacity-70">AI 写作原理 · 故事创作</p>
+              </div>
+            </div>
+            <svg class="expand-icon w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </div>
+          <div class="lesson-body px-6">
+            <div class="pb-6 pt-2">
+              <div class="mb-4">
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="font-medium text-gray-700">⏱ 时间分配</span>
+                  <span class="text-gray-500">理论 30min + 实践 90min</span>
+                </div>
+                <div class="time-bar"><div class="time-fill" style="width:45%"></div></div>
+              </div>
+              <div class="grid md:grid-cols-2 gap-4 mb-4">
+                <div class="bg-gray-50 rounded-xl p-4">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2">📚 内容概要</h4>
+                  <ul class="text-sm text-gray-600 space-y-1.5">
+                    <li>• AI 是怎么"学会"写故事的？</li>
+                    <li>• 给 AI 设定角色、场景和情节</li>
+                    <li>• 人机协作：AI 写开头，我来续写</li>
+                    <li>• 辨别 AI 写的内容：真与假的边界</li>
+                  </ul>
+                </div>
+                <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-4 border border-amber-100">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2 text-amber-700">🛠 动手实践</h4>
+                  <div class="space-y-2">
+                    <div class="flex items-start gap-2">
+                      <span class="tool-tag mt-0.5">📝 通义千问 / Kimi</span>
+                    </div>
+                    <p class="text-sm text-gray-700">故事工坊：①给 AI 三个关键词（如"猫、太空、蛋糕"），让它编故事 ②让 AI 写一个冒险故事开头，你自己写结尾 ③把你们小组共同创作的故事做成一本小书。</p>
+                  </div>
+                </div>
+              </div>
+              <div class="annotation p-4 rounded-r-xl">
+                <p class="text-sm text-gray-700 pl-6 relative z-10">
+                  <strong>🧒 小朋友说：</strong>"我和 AI 一起写了故事，它写的开头好刺激！但是有时候 AI 写的结尾我不喜欢，我就会说'改成喜剧结局'，它就听话地改了。最后我们班的故事集有 10 个不同结局！"
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lesson 5 -->
+        <div class="lesson-card animate-in delay-5" onclick="toggleLesson(this)">
+          <div class="lesson-header px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-xl bg-white/80 flex items-center justify-center text-xl font-black text-amber-600 shadow-sm">05</span>
+              <div>
+                <h3 class="text-lg font-bold">AI 音乐小天才 —— 生成我的专属音乐</h3>
+                <p class="text-sm opacity-70">AI 音乐生成 · 旋律与节奏</p>
+              </div>
+            </div>
+            <svg class="expand-icon w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </div>
+          <div class="lesson-body px-6">
+            <div class="pb-6 pt-2">
+              <div class="mb-4">
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="font-medium text-gray-700">⏱ 时间分配</span>
+                  <span class="text-gray-500">理论 35min + 实践 85min</span>
+                </div>
+                <div class="time-bar"><div class="time-fill" style="width:42%"></div></div>
+              </div>
+              <div class="grid md:grid-cols-2 gap-4 mb-4">
+                <div class="bg-gray-50 rounded-xl p-4">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2">📚 内容概要</h4>
+                  <ul class="text-sm text-gray-600 space-y-1.5">
+                    <li>• AI 也能作曲？音乐是怎么"算"出来的</li>
+                    <li>• 风格指令：流行、古典、电子、国风</li>
+                    <li>• 给旋律配歌词，或者给歌词配旋律</li>
+                    <li>• 音乐的情绪：开心、忧伤、激动怎么表达</li>
+                  </ul>
+                </div>
+                <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-4 border border-amber-100">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2 text-amber-700">🛠 动手实践</h4>
+                  <div class="space-y-2">
+                    <div class="flex items-start gap-2">
+                      <span class="tool-tag mt-0.5">🎵 Suno / 天工音乐</span>
+                    </div>
+                    <p class="text-sm text-gray-700">音乐创作：①写一段描述（如"校园早晨，轻快，钢琴+吉他"），让 AI 生成一首 30 秒音乐 ②为班级创作一首班歌，全班一起写歌词，AI 帮忙谱曲 ③给不同的场景（上课/运动/睡觉）配上合适的 AI 音乐。</p>
+                  </div>
+                </div>
+              </div>
+              <div class="annotation p-4 rounded-r-xl">
+                <p class="text-sm text-gray-700 pl-6 relative z-10">
+                  <strong>🧒 小朋友说：</strong>"我们让 AI 写了班歌！我写了'我们是快乐的小星星'，AI 真的唱出来了！虽然有些地方听起来怪怪的，但老师说这是我们独一无二的班歌~"
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lesson 6 -->
+        <div class="lesson-card" onclick="toggleLesson(this)">
+          <div class="lesson-header px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-xl bg-white/80 flex items-center justify-center text-xl font-black text-amber-600 shadow-sm">06</span>
+              <div>
+                <h3 class="text-lg font-bold">AI 识图大挑战 —— 看懂图片的智能</h3>
+                <p class="text-sm opacity-70">图像识别 · 计算机视觉</p>
+              </div>
+            </div>
+            <svg class="expand-icon w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </div>
+          <div class="lesson-body px-6">
+            <div class="pb-6 pt-2">
+              <div class="mb-4">
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="font-medium text-gray-700">⏱ 时间分配</span>
+                  <span class="text-gray-500">理论 40min + 实践 80min</span>
+                </div>
+                <div class="time-bar"><div class="time-fill" style="width:40%"></div></div>
+              </div>
+              <div class="grid md:grid-cols-2 gap-4 mb-4">
+                <div class="bg-gray-50 rounded-xl p-4">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2">📚 内容概要</h4>
+                  <ul class="text-sm text-gray-600 space-y-1.5">
+                    <li>• 计算机视觉：给机器装上"眼睛"</li>
+                    <li>• AI 能认出什么？动物、植物、文字、表情</li>
+                    <li>• 人脸识别与隐私：什么时候可以用？</li>
+                    <li>• AI 也会看错：有趣的人工智能失误案例</li>
+                  </ul>
+                </div>
+                <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-4 border border-amber-100">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2 text-amber-700">🛠 动手实践</h4>
+                  <div class="space-y-2">
+                    <div class="flex items-start gap-2">
+                      <span class="tool-tag mt-0.5">📷 通义千问视觉 / 百度识图</span>
+                    </div>
+                    <p class="text-sm text-gray-700">识图挑战：①拍一张教室照片，让 AI 描述里面有什么 ②上传一张模糊的动物照片，看 AI 能否猜对 ③画一幅抽象画，测试 AI 能不能理解你的创意 ④找一张 AI 识别错误的图片，分析原因。</p>
+                  </div>
+                </div>
+              </div>
+              <div class="annotation p-4 rounded-r-xl">
+                <p class="text-sm text-gray-700 pl-6 relative z-10">
+                  <strong>🧒 小朋友说：</strong>"我给 AI 看我画的四不像，它说是'一只奇怪的狗'，全班都笑翻了！但是 AI 能认出我课本上的所有字，比我妈还厉害。老师说 AI 眼睛很亮，但脑子有时候糊涂~"
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lesson 7 -->
+        <div class="lesson-card" onclick="toggleLesson(this)">
+          <div class="lesson-header px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-xl bg-white/80 flex items-center justify-center text-xl font-black text-amber-600 shadow-sm">07</span>
+              <div>
+                <h3 class="text-lg font-bold">AI 错题小老师 —— 学习好帮手</h3>
+                <p class="text-sm opacity-70">AI 辅助学习 · 错题分析</p>
+              </div>
+            </div>
+            <svg class="expand-icon w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </div>
+          <div class="lesson-body px-6">
+            <div class="pb-6 pt-2">
+              <div class="mb-4">
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="font-medium text-gray-700">⏱ 时间分配</span>
+                  <span class="text-gray-500">理论 30min + 实践 90min</span>
+                </div>
+                <div class="time-bar"><div class="time-fill" style="width:45%"></div></div>
+              </div>
+              <div class="grid md:grid-cols-2 gap-4 mb-4">
+                <div class="bg-gray-50 rounded-xl p-4">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2">📚 内容概要</h4>
+                  <ul class="text-sm text-gray-600 space-y-1.5">
+                    <li>• AI 如何成为我的"私人家教"？</li>
+                    <li>• 拍照搜题 vs 理解思路：哪个更重要</li>
+                    <li>• 让 AI 用不同的方法讲解同一道题</li>
+                    <li>• 学习规划：让 AI 帮你制定复习计划</li>
+                  </ul>
+                </div>
+                <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-4 border border-amber-100">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2 text-amber-700">🛠 动手实践</h4>
+                  <div class="space-y-2">
+                    <div class="flex items-start gap-2">
+                      <span class="tool-tag mt-0.5">📐 豆包 / 学而思 AI</span>
+                    </div>
+                    <p class="text-sm text-gray-700">学习实验室：①带一道你做错过的数学题，让 AI 用三种方法讲解 ②让 AI 帮你出 5 道同类练习题并批改 ③让 AI 根据你的薄弱点制定一周学习计划 ④和 AI 玩"你问我答"知识竞赛。</p>
+                  </div>
+                </div>
+              </div>
+              <div class="annotation p-4 rounded-r-xl">
+                <p class="text-sm text-gray-700 pl-6 relative z-10">
+                  <strong>🧒 小朋友说：</strong>"我把上次考砸的数学题给 AI 看，它不但告诉我答案，还画了一张图帮我理解！我问它'如果小明变成小狗怎么办'，它居然也认真回答了好搞笑。现在我做作业前先让它出几道类似的练练手~"
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lesson 8 -->
+        <div class="lesson-card" onclick="toggleLesson(this)">
+          <div class="lesson-header px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-xl bg-white/80 flex items-center justify-center text-xl font-black text-amber-600 shadow-sm">08</span>
+              <div>
+                <h3 class="text-lg font-bold">AI 视频小导演 —— 让照片动起来</h3>
+                <p class="text-sm opacity-70">AI 视频生成 · 动态影像</p>
+              </div>
+            </div>
+            <svg class="expand-icon w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </div>
+          <div class="lesson-body px-6">
+            <div class="pb-6 pt-2">
+              <div class="mb-4">
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="font-medium text-gray-700">⏱ 时间分配</span>
+                  <span class="text-gray-500">理论 35min + 实践 85min</span>
+                </div>
+                <div class="time-bar"><div class="time-fill" style="width:42%"></div></div>
+              </div>
+              <div class="grid md:grid-cols-2 gap-4 mb-4">
+                <div class="bg-gray-50 rounded-xl p-4">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2">📚 内容概要</h4>
+                  <ul class="text-sm text-gray-600 space-y-1.5">
+                    <li>• AI 怎么做视频？从图片到动画的秘密</li>
+                    <li>• 文字变视频、图片变视频的区别</li>
+                    <li>• 导演思维：镜头、动作、场景转换</li>
+                    <li>• AI 视频的魔法与局限</li>
+                  </ul>
+                </div>
+                <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-4 border border-amber-100">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2 text-amber-700">🛠 动手实践</h4>
+                  <div class="space-y-2">
+                    <div class="flex items-start gap-2">
+                      <span class="tool-tag mt-0.5">🎬 可灵 / 剪映 AI / Pika</span>
+                    </div>
+                    <p class="text-sm text-gray-700">视频创作：①写一段文字描述（如"一只小猫在花园里追蝴蝶"），生成 5 秒 AI 视频 ②上传一张自拍照，让 AI 让照片中的人物动起来 ③小组合作：每人做一段 3 秒视频，串联成一个小故事。</p>
+                  </div>
+                </div>
+              </div>
+              <div class="annotation p-4 rounded-r-xl">
+                <p class="text-sm text-gray-700 pl-6 relative z-10">
+                  <strong>🧒 小朋友说：</strong>"我让 AI 把我家的猫变成了视频！它真的在动，虽然腿有时候怪怪的。我们小组做了一个'太空冒险'短片，每个人负责一段，最后连在一起播放的时候超有成就感！"
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lesson 9 -->
+        <div class="lesson-card" onclick="toggleLesson(this)">
+          <div class="lesson-header px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-xl bg-white/80 flex items-center justify-center text-xl font-black text-amber-600 shadow-sm">09</span>
+              <div>
+                <h3 class="text-lg font-bold">AI 演示小达人 —— 一键生成 PPT</h3>
+                <p class="text-sm opacity-70">AI 办公助手 · 演示文稿</p>
+              </div>
+            </div>
+            <svg class="expand-icon w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </div>
+          <div class="lesson-body px-6">
+            <div class="pb-6 pt-2">
+              <div class="mb-4">
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="font-medium text-gray-700">⏱ 时间分配</span>
+                  <span class="text-gray-500">理论 30min + 实践 90min</span>
+                </div>
+                <div class="time-bar"><div class="time-fill" style="width:45%"></div></div>
+              </div>
+              <div class="grid md:grid-cols-2 gap-4 mb-4">
+                <div class="bg-gray-50 rounded-xl p-4">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2">📚 内容概要</h4>
+                  <ul class="text-sm text-gray-600 space-y-1.5">
+                    <li>• AI 也能做 PPT？从大纲到成品的神奇过程</li>
+                    <li>• 给 AI 一个主题，它怎么安排页面？</li>
+                    <li>• 好 PPT 的标准：简洁、清晰、有重点</li>
+                    <li>• 人机协作：AI 搭框架，我来填内容</li>
+                  </ul>
+                </div>
+                <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-4 border border-amber-100">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2 text-amber-700">🛠 动手实践</h4>
+                  <div class="space-y-2">
+                    <div class="flex items-start gap-2">
+                      <span class="tool-tag mt-0.5">📊 Gamma / WPS AI / 美图 AI PPT</span>
+                    </div>
+                    <p class="text-sm text-gray-700">PPT 工坊：①选择一个你感兴趣的主题（如"我最喜欢的动物"），让 AI 生成完整 PPT ②修改 AI 生成的内容，加入你的个人想法和图片 ③上台展示你的 AI 辅助 PPT，并分享创作过程。</p>
+                  </div>
+                </div>
+              </div>
+              <div class="annotation p-4 rounded-r-xl">
+                <p class="text-sm text-gray-700 pl-6 relative z-10">
+                  <strong>🧒 小朋友说：</strong>"我本来想做个'恐龙'的 PPT 要好几天，结果 AI 一分钟就做出了大纲！然后我加了去博物馆拍的照片和自己的画，老师说这是'人机合作'的典范。上台讲的时候我一点都不紧张，因为内容是我熟悉的！"
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lesson 10 -->
+        <div class="lesson-card" onclick="toggleLesson(this)">
+          <div class="lesson-header px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-xl bg-white/80 flex items-center justify-center text-xl font-black text-amber-600 shadow-sm">10</span>
+              <div>
+                <h3 class="text-lg font-bold">我是 AI 小创客 —— 期末创意作品展</h3>
+                <p class="text-sm opacity-70">综合实践 · 项目展示</p>
+              </div>
+            </div>
+            <svg class="expand-icon w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </div>
+          <div class="lesson-body px-6">
+            <div class="pb-6 pt-2">
+              <div class="mb-4">
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="font-medium text-gray-700">⏱ 时间分配</span>
+                  <span class="text-gray-500">理论 20min + 实践 100min</span>
+                </div>
+                <div class="time-bar"><div class="time-fill" style="width:50%"></div></div>
+              </div>
+              <div class="grid md:grid-cols-2 gap-4 mb-4">
+                <div class="bg-gray-50 rounded-xl p-4">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2">📚 内容概要</h4>
+                  <ul class="text-sm text-gray-600 space-y-1.5">
+                    <li>• 回顾 10 节课：我学到了什么？</li>
+                    <li>• AI 的未来：我想让 AI 帮我做什么？</li>
+                    <li>• 创意项目策划：用 AI 工具做一件作品</li>
+                    <li>• 作品展示与互评</li>
+                  </ul>
+                </div>
+                <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-4 border border-amber-100">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2 text-amber-700">🛠 动手实践</h4>
+                  <div class="space-y-2">
+                    <div class="flex items-start gap-2">
+                      <span class="tool-tag mt-0.5">🛠 综合运用本学期所有 AI 工具</span>
+                    </div>
+                    <p class="text-sm text-gray-700">创客挑战：选择一个主题（如"我的梦想家园""未来的学校""拯救地球计划"），综合运用 AI 对话、绘画、音乐、视频、PPT 等工具，创作一件完整作品并在班级展示。</p>
+                  </div>
+                </div>
+              </div>
+              <div class="annotation p-4 rounded-r-xl">
+                <p class="text-sm text-gray-700 pl-6 relative z-10">
+                  <strong>🧒 小朋友说：</strong>"期末我做了一个'未来城市'项目！用 AI 画了城市图、写了介绍故事、配了背景音乐，还做了 PPT。爸爸说我比他还会用电脑了。我现在知道 AI 是工具，真正的创意还是要靠我们小脑袋！"
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+        <!-- ===== SECONDARY SCHOOL (扫盲版) ===== -->
+    <div id="content-secondary" class="hidden">
+      <!-- Overview Card -->
+      <div class="course-card p-8 mb-10">
+        <div class="flex flex-col md:flex-row gap-8 items-start">
+          <div class="flex-1">
+            <h2 class="text-2xl font-bold mb-3 flex items-center gap-2">
+              <span class="text-3xl">🚀</span> 中学生版课程总览
+            </h2>
+            <p class="text-gray-600 mb-4 leading-relaxed">
+              面向 13-15 岁中学生，以"AI 扫盲"为核心目标。课程从生活出发，帮助学生认识 AI 能做什么、不能做什么，学会正确使用 AI 工具辅助学习和创作，培养基本的 AI 素养与安全意识。
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="tool-tag">🤖 ChatGPT / 豆包 / 文心一言</span>
+              <span class="tool-tag">🎨 即梦 / 通义万相 / Canva AI</span>
+              <span class="tool-tag">🎵 Suno / 剪映 AI 音乐</span>
+              <span class="tool-tag">📊 Kimi / WPS AI / Gamma</span>
+              <span class="tool-tag">🎬 可灵 / 剪映 AI</span>
+            </div>
+          </div>
+          <div class="md:w-64 flex-shrink-0 grid grid-cols-2 gap-3">
+            <div class="bg-indigo-50 rounded-xl p-4 text-center border border-indigo-100">
+              <div class="text-3xl font-black text-indigo-600">10</div>
+              <div class="text-sm text-gray-500 mt-1">总课时</div>
+            </div>
+            <div class="bg-sky-50 rounded-xl p-4 text-center border border-sky-100">
+              <div class="text-3xl font-black text-sky-600">20</div>
+              <div class="text-sm text-gray-500 mt-1">总时长(小时)</div>
+            </div>
+            <div class="bg-violet-50 rounded-xl p-4 text-center border border-violet-100">
+              <div class="text-3xl font-black text-violet-600">6+</div>
+              <div class="text-sm text-gray-500 mt-1">AI 工具</div>
+            </div>
+            <div class="bg-emerald-50 rounded-xl p-4 text-center border border-emerald-100">
+              <div class="text-3xl font-black text-emerald-600">体验+思辨</div>
+              <div class="text-sm text-gray-500 mt-1">学习方式</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lessons -->
+      <div class="space-y-5">
+
+        <!-- Lesson 1 -->
+        <div class="lesson-card" onclick="toggleLesson(this)">
+          <div class="lesson-header px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-xl bg-white/80 flex items-center justify-center text-xl font-black text-indigo-600 shadow-sm">01</span>
+              <div>
+                <h3 class="text-lg font-bold">AI 就在你身边 —— 认识人工智能</h3>
+                <p class="text-sm opacity-70">AI 是什么 · 生活中的 AI 应用</p>
+              </div>
+            </div>
+            <svg class="expand-icon w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </div>
+          <div class="lesson-body px-6">
+            <div class="pb-6 pt-2">
+              <div class="mb-4">
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="font-medium text-gray-700">⏱ 时间分配</span>
+                  <span class="text-gray-500">理论 50min + 实践 70min</span>
+                </div>
+                <div class="time-bar"><div class="time-fill" style="width:35%"></div></div>
+              </div>
+              <div class="grid md:grid-cols-2 gap-4 mb-4">
+                <div class="bg-gray-50 rounded-xl p-4">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2">📚 内容概要</h4>
+                  <ul class="text-sm text-gray-600 space-y-1.5">
+                    <li>• AI 是什么？用生活中的例子来理解</li>
+                    <li>• 你每天都在用的 AI：短视频推荐、导航、翻译</li>
+                    <li>• AI 的三件事：看图片、听声音、读文字</li>
+                    <li>• AI 不是真人，它没有真实感受</li>
+                    <li>• 小组讨论：我身边的 AI 有哪些</li>
+                  </ul>
+                </div>
+                <div class="bg-gradient-to-br from-indigo-50 to-violet-50 rounded-xl p-4 border border-indigo-100">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2 text-indigo-700">🛠 动手实践</h4>
+                  <div class="space-y-2">
+                    <div class="flex items-start gap-2">
+                      <span class="tool-tag mt-0.5">🤖 豆包 / ChatGPT</span>
+                    </div>
+                    <p class="text-sm text-gray-700">第一次和 AI 对话：①向 AI 介绍你自己，看看它怎么回应 ②问 AI 三个你感兴趣的问题 ③让 AI 用一句话告诉你"什么是人工智能"，并和同学分享你的理解。</p>
+                  </div>
+                </div>
+              </div>
+              <div class="annotation p-4 rounded-r-xl">
+                <p class="text-sm text-gray-700 pl-6 relative z-10">
+                  <strong>🧑 中学生说：</strong>"原来我每天刷的短视频推荐就是 AI 在干活！我问了 AI '黑洞里面是什么'，它给了一个很通俗的解释，比我百度到的好懂多了。不过它也会说错，不能直接全信。"
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lesson 2 -->
+        <div class="lesson-card" onclick="toggleLesson(this)">
+          <div class="lesson-header px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-xl bg-white/80 flex items-center justify-center text-xl font-black text-indigo-600 shadow-sm">02</span>
+              <div>
+                <h3 class="text-lg font-bold">和 AI 好好说话 —— 提示词入门</h3>
+                <p class="text-sm opacity-70">对话技巧 · 怎么问 AI 才听得懂</p>
+              </div>
+            </div>
+            <svg class="expand-icon w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </div>
+          <div class="lesson-body px-6">
+            <div class="pb-6 pt-2">
+              <div class="mb-4">
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="font-medium text-gray-700">⏱ 时间分配</span>
+                  <span class="text-gray-500">理论 45min + 实践 75min</span>
+                </div>
+                <div class="time-bar"><div class="time-fill" style="width:37%"></div></div>
+              </div>
+              <div class="grid md:grid-cols-2 gap-4 mb-4">
+                <div class="bg-gray-50 rounded-xl p-4">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2">📚 内容概要</h4>
+                  <ul class="text-sm text-gray-600 space-y-1.5">
+                    <li>• AI 怎么"听懂"你说的话？</li>
+                    <li>• 好问题 vs 坏问题：描述越清楚，回答越好</li>
+                    <li>• 让 AI 扮演角色：导游、老师、教练……</li>
+                    <li>• 安全须知：哪些信息不能告诉 AI</li>
+                    <li>• 让 AI 帮你改写、润色、翻译文字</li>
+                  </ul>
+                </div>
+                <div class="bg-gradient-to-br from-indigo-50 to-violet-50 rounded-xl p-4 border border-indigo-100">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2 text-indigo-700">🛠 动手实践</h4>
+                  <div class="space-y-2">
+                    <div class="flex items-start gap-2">
+                      <span class="tool-tag mt-0.5">🤖 ChatGPT / 文心一言 / 豆包</span>
+                    </div>
+                    <p class="text-sm text-gray-700">提示词练习：①用模糊的话问 AI 一个问题，再用详细的话问同一个问题，对比答案 ②让 AI 扮演"历史老师"，回答你关于某个历史人物的问题 ③把一段写得很普通的文字发给 AI，让它帮你改写得更生动。</p>
+                  </div>
+                </div>
+              </div>
+              <div class="annotation p-4 rounded-r-xl">
+                <p class="text-sm text-gray-700 pl-6 relative z-10">
+                  <strong>🧑 中学生说：</strong>"我发现问'帮我写作文'AI 给的东西很无聊，但如果说'我是初中生，想写一篇关于春天的作文，用比喻手法'，它给的就好多了！让 AI 扮演历史人物对话也超有意思。"
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lesson 3 -->
+        <div class="lesson-card" onclick="toggleLesson(this)">
+          <div class="lesson-header px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-xl bg-white/80 flex items-center justify-center text-xl font-black text-indigo-600 shadow-sm">03</span>
+              <div>
+                <h3 class="text-lg font-bold">AI 小画家 —— 用文字生成图片</h3>
+                <p class="text-sm opacity-70">文生图体验 · 提示词与风格</p>
+              </div>
+            </div>
+            <svg class="expand-icon w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </div>
+          <div class="lesson-body px-6">
+            <div class="pb-6 pt-2">
+              <div class="mb-4">
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="font-medium text-gray-700">⏱ 时间分配</span>
+                  <span class="text-gray-500">理论 40min + 实践 80min</span>
+                </div>
+                <div class="time-bar"><div class="time-fill" style="width:40%"></div></div>
+              </div>
+              <div class="grid md:grid-cols-2 gap-4 mb-4">
+                <div class="bg-gray-50 rounded-xl p-4">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2">📚 内容概要</h4>
+                  <ul class="text-sm text-gray-600 space-y-1.5">
+                    <li>• AI 怎么把文字变成图片？</li>
+                    <li>• 提示词魔法：说清楚你想要什么</li>
+                    <li>• 尝试不同风格：卡通、油画、水墨、写实</li>
+                    <li>• AI 画画的局限：手、文字、复杂场景</li>
+                    <li>• 讨论：AI 画的图，版权归谁？</li>
+                  </ul>
+                </div>
+                <div class="bg-gradient-to-br from-indigo-50 to-violet-50 rounded-xl p-4 border border-indigo-100">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2 text-indigo-700">🛠 动手实践</h4>
+                  <div class="space-y-2">
+                    <div class="flex items-start gap-2">
+                      <span class="tool-tag mt-0.5">🎨 即梦 / 通义万相 / Canva AI</span>
+                    </div>
+                    <p class="text-sm text-gray-700">AI 绘画创作：①用一句话描述你梦想中的房间，让 AI 画出来 ②尝试三种不同风格画同一主题 ③为学校活动（运动会/艺术节）设计一张 AI 宣传图，并在班里展示。</p>
+                  </div>
+                </div>
+              </div>
+              <div class="annotation p-4 rounded-r-xl">
+                <p class="text-sm text-gray-700 pl-6 relative z-10">
+                  <strong>🧑 中学生说：</strong>"我输入'一个在月球上打篮球的少年'，AI 真的画出来了！不过它有的时候会画出六根手指，好搞笑。老师问我们 AI 画的图算不算自己的作品，我觉得应该算'和 AI 合作'的作品。"
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lesson 4 -->
+        <div class="lesson-card" onclick="toggleLesson(this)">
+          <div class="lesson-header px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-xl bg-white/80 flex items-center justify-center text-xl font-black text-indigo-600 shadow-sm">04</span>
+              <div>
+                <h3 class="text-lg font-bold">AI 帮我校对和学 —— 学习好助手</h3>
+                <p class="text-sm opacity-70">AI 辅助学习 · 解题与知识问答</p>
+              </div>
+            </div>
+            <svg class="expand-icon w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </div>
+          <div class="lesson-body px-6">
+            <div class="pb-6 pt-2">
+              <div class="mb-4">
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="font-medium text-gray-700">⏱ 时间分配</span>
+                  <span class="text-gray-500">理论 40min + 实践 80min</span>
+                </div>
+                <div class="time-bar"><div class="time-fill" style="width:40%"></div></div>
+              </div>
+              <div class="grid md:grid-cols-2 gap-4 mb-4">
+                <div class="bg-gray-50 rounded-xl p-4">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2">📚 内容概要</h4>
+                  <ul class="text-sm text-gray-600 space-y-1.5">
+                    <li>• AI 能帮我学什么？解题、翻译、解释概念</li>
+                    <li>• 拍照搜题 vs 让 AI 教我：哪种更好？</li>
+                    <li>• 让 AI 用不同方式解释同一个知识点</li>
+                    <li>• AI 也会犯错：怎么判断答案对不对</li>
+                    <li>• 用 AI 做学习计划的助手</li>
+                  </ul>
+                </div>
+                <div class="bg-gradient-to-br from-indigo-50 to-violet-50 rounded-xl p-4 border border-indigo-100">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2 text-indigo-700">🛠 动手实践</h4>
+                  <div class="space-y-2">
+                    <div class="flex items-start gap-2">
+                      <span class="tool-tag mt-0.5">📝 豆包 / 学而思 AI / ChatGPT</span>
+                    </div>
+                    <p class="text-sm text-gray-700">AI 学习实验室：①拍一道你不太懂的题，让 AI 一步步讲解（不要直接给答案）②让 AI 用比喻的方式解释一个难懂的概念（如"电流像水流"）③让 AI 帮你制定一周复习计划，并评价是否合理。</p>
+                  </div>
+                </div>
+              </div>
+              <div class="annotation p-4 rounded-r-xl">
+                <p class="text-sm text-gray-700 pl-6 relative z-10">
+                  <strong>🧑 中学生说：</strong>"我让 AI 用'食堂打饭'来比喻'计算机网络传输'，一下子就懂了！但是有一次它给的数学答案其实是错的，从那以后我都会用两种方法验证。AI 是助教，不是全知全能的老师。"
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lesson 5 -->
+        <div class="lesson-card" onclick="toggleLesson(this)">
+          <div class="lesson-header px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-xl bg-white/80 flex items-center justify-center text-xl font-black text-indigo-600 shadow-sm">05</span>
+              <div>
+                <h3 class="text-lg font-bold">AI 写文章和故事 —— 创意写作伙伴</h3>
+                <p class="text-sm opacity-70">AI 写作辅助 · 创意激发</p>
+              </div>
+            </div>
+            <svg class="expand-icon w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </div>
+          <div class="lesson-body px-6">
+            <div class="pb-6 pt-2">
+              <div class="mb-4">
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="font-medium text-gray-700">⏱ 时间分配</span>
+                  <span class="text-gray-500">理论 35min + 实践 85min</span>
+                </div>
+                <div class="time-bar"><div class="time-fill" style="width:42%"></div></div>
+              </div>
+              <div class="grid md:grid-cols-2 gap-4 mb-4">
+                <div class="bg-gray-50 rounded-xl p-4">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2">📚 内容概要</h4>
+                  <ul class="text-sm text-gray-600 space-y-1.5">
+                    <li>• AI 是怎么写出文章来的？</li>
+                    <li>• 人机协作写作：AI 提供灵感，你来决定</li>
+                    <li>• 让 AI 帮你改写、润色、调整语气</li>
+                    <li>• AI 写的文章有什么特点？怎么辨别？</li>
+                    <li>• 学术诚信：哪些可以用 AI，哪些不行</li>
+                  </ul>
+                </div>
+                <div class="bg-gradient-to-br from-indigo-50 to-violet-50 rounded-xl p-4 border border-indigo-100">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2 text-indigo-700">🛠 动手实践</h4>
+                  <div class="space-y-2">
+                    <div class="flex items-start gap-2">
+                      <span class="tool-tag mt-0.5">📝 Kimi / 文心一言 / ChatGPT</span>
+                    </div>
+                    <p class="text-sm text-gray-700">创意写作：①给 AI 三个关键词，让它帮你编一个短篇故事的开头，你来写结尾 ②让 AI 帮你把一篇作文改得更加生动 ③和同学合作：一人写一段，AI 帮忙衔接，共同创作一个故事。</p>
+                  </div>
+                </div>
+              </div>
+              <div class="annotation p-4 rounded-r-xl">
+                <p class="text-sm text-gray-700 pl-6 relative z-10">
+                  <strong>🧑 中学生说：</strong>"我和 AI 合作写了一篇科幻小故事，它给了开头和高潮，我自己写的结尾。老师读的时候说'感觉像是两个人写的'，这让我明白 AI 可以提供框架，但灵魂还是要自己注入。"
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lesson 6 -->
+        <div class="lesson-card" onclick="toggleLesson(this)">
+          <div class="lesson-header px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-xl bg-white/80 flex items-center justify-center text-xl font-black text-indigo-600 shadow-sm">06</span>
+              <div>
+                <h3 class="text-lg font-bold">AI 做 PPT 和海报 —— 办公小助手</h3>
+                <p class="text-sm opacity-70">AI 生成演示文稿 · 视觉设计入门</p>
+              </div>
+            </div>
+            <svg class="expand-icon w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </div>
+          <div class="lesson-body px-6">
+            <div class="pb-6 pt-2">
+              <div class="mb-4">
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="font-medium text-gray-700">⏱ 时间分配</span>
+                  <span class="text-gray-500">理论 35min + 实践 85min</span>
+                </div>
+                <div class="time-bar"><div class="time-fill" style="width:42%"></div></div>
+              </div>
+              <div class="grid md:grid-cols-2 gap-4 mb-4">
+                <div class="bg-gray-50 rounded-xl p-4">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2">📚 内容概要</h4>
+                  <ul class="text-sm text-gray-600 space-y-1.5">
+                    <li>• AI 怎么做 PPT？从主题到页面的过程</li>
+                    <li>• 好 PPT 的秘诀：简洁、有重点、好看</li>
+                    <li>• AI 设计海报：选模板、改文字、加图片</li>
+                    <li>• 人机协作：AI 搭架子，你来加内容</li>
+                    <li>• 上台展示的小技巧</li>
+                  </ul>
+                </div>
+                <div class="bg-gradient-to-br from-indigo-50 to-violet-50 rounded-xl p-4 border border-indigo-100">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2 text-indigo-700">🛠 动手实践</h4>
+                  <div class="space-y-2">
+                    <div class="flex items-start gap-2">
+                      <span class="tool-tag mt-0.5">📊 Gamma / WPS AI / Canva AI</span>
+                    </div>
+                    <p class="text-sm text-gray-700">PPT 创作：①选一个你感兴趣的主题（如"我的梦想职业""喜欢的电影推荐"），让 AI 生成完整 PPT ②修改 AI 生成的内容，加入你自己的照片或想法 ③上台用你做的 PPT 做一个 3 分钟分享。</p>
+                  </div>
+                </div>
+              </div>
+              <div class="annotation p-4 rounded-r-xl">
+                <p class="text-sm text-gray-700 pl-6 relative z-10">
+                  <strong>🧑 中学生说：</strong>"我让 AI 做了个'我最喜欢的乐队'的 PPT，它自动配了颜色和排版，比我手动做好看多了！不过它写的一些介绍不太准确，我查了资料之后改过。上台讲的时候我对自己做的内容很有信心。"
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lesson 7 -->
+        <div class="lesson-card" onclick="toggleLesson(this)">
+          <div class="lesson-header px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-xl bg-white/80 flex items-center justify-center text-xl font-black text-indigo-600 shadow-sm">07</span>
+              <div>
+                <h3 class="text-lg font-bold">AI 生成音乐和视频 —— 多媒体创作</h3>
+                <p class="text-sm opacity-70">AI 音乐入门 · AI 视频初体验</p>
+              </div>
+            </div>
+            <svg class="expand-icon w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </div>
+          <div class="lesson-body px-6">
+            <div class="pb-6 pt-2">
+              <div class="mb-4">
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="font-medium text-gray-700">⏱ 时间分配</span>
+                  <span class="text-gray-500">理论 35min + 实践 85min</span>
+                </div>
+                <div class="time-bar"><div class="time-fill" style="width:42%"></div></div>
+              </div>
+              <div class="grid md:grid-cols-2 gap-4 mb-4">
+                <div class="bg-gray-50 rounded-xl p-4">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2">📚 内容概要</h4>
+                  <ul class="text-sm text-gray-600 space-y-1.5">
+                    <li>• AI 也能作曲？音乐是怎么"算"出来的</li>
+                    <li>• 用文字描述你想要的旋律风格</li>
+                    <li>• AI 视频：让图片动起来、让文字变成动画</li>
+                    <li>• 讨论：AI 创作的音乐和视频算艺术吗？</li>
+                    <li>• 版权小知识：AI 生成的内容能商用吗</li>
+                  </ul>
+                </div>
+                <div class="bg-gradient-to-br from-indigo-50 to-violet-50 rounded-xl p-4 border border-indigo-100">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2 text-indigo-700">🛠 动手实践</h4>
+                  <div class="space-y-2">
+                    <div class="flex items-start gap-2">
+                      <span class="tool-tag mt-0.5">🎵 Suno / 剪映 AI · 🎬 可灵 / 剪映</span>
+                    </div>
+                    <p class="text-sm text-gray-700">多媒体创作：①写一段描述（如"轻快的校园歌曲，吉他伴奏"），让 AI 生成一段音乐 ②用 AI 把一张班级合照做成 5 秒的动态视频 ③小组合作：每人负责一段，串联成一个"班级宣传短片"。</p>
+                  </div>
+                </div>
+              </div>
+              <div class="annotation p-4 rounded-r-xl">
+                <p class="text-sm text-gray-700 pl-6 relative z-10">
+                  <strong>🧑 中学生说：</strong>"我用 AI 给我们班做了个班歌！虽然旋律有点怪，但歌词是我参与写的，听起来很有意思。视频部分我们用 AI 把运动会照片做成了动态回顾，配上音乐之后大家都看哭了，好有成就感。"
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lesson 8 -->
+        <div class="lesson-card" onclick="toggleLesson(this)">
+          <div class="lesson-header px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-xl bg-white/80 flex items-center justify-center text-xl font-black text-indigo-600 shadow-sm">08</span>
+              <div>
+                <h3 class="text-lg font-bold">AI 的边界 —— 能做什么，不能做什么</h3>
+                <p class="text-sm opacity-70">AI 的局限 · 安全与伦理入门</p>
+              </div>
+            </div>
+            <svg class="expand-icon w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </div>
+          <div class="lesson-body px-6">
+            <div class="pb-6 pt-2">
+              <div class="mb-4">
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="font-medium text-gray-700">⏱ 时间分配</span>
+                  <span class="text-gray-500">理论 50min + 实践 70min</span>
+                </div>
+                <div class="time-bar"><div class="time-fill" style="width:35%"></div></div>
+              </div>
+              <div class="grid md:grid-cols-2 gap-4 mb-4">
+                <div class="bg-gray-50 rounded-xl p-4">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2">📚 内容概要</h4>
+                  <ul class="text-sm text-gray-600 space-y-1.5">
+                    <li>• AI 不是全知的：它的知识有截止日期</li>
+                    <li>• AI 会"说谎"：什么是 AI 幻觉（编造信息）</li>
+                    <li>• 深度伪造：怎么分辨 AI 生成的假图片/假视频</li>
+                    <li>• 隐私保护：哪些信息不能发给 AI</li>
+                    <li>• 讨论：AI 会让有些人失业吗？</li>
+                  </ul>
+                </div>
+                <div class="bg-gradient-to-br from-indigo-50 to-violet-50 rounded-xl p-4 border border-indigo-100">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2 text-indigo-700">🛠 动手实践</h4>
+                  <div class="space-y-2">
+                    <div class="flex items-start gap-2">
+                      <span class="tool-tag mt-0.5">🔍 多平台对比 + 小组讨论</span>
+                    </div>
+                    <p class="text-sm text-gray-700">思辨练习：①问 AI 一个最近发生的新闻（它不知道的），看它怎么回答 ②在网上找一张 AI 生成的和一张真人拍的照片，学习辨别技巧 ③班级讨论："AI 很厉害，但它永远做不了什么事情？"记录大家的想法。</p>
+                  </div>
+                </div>
+              </div>
+              <div class="annotation p-4 rounded-r-xl">
+                <p class="text-sm text-gray-700 pl-6 relative z-10">
+                  <strong>🧑 中学生说：</strong>"我问 AI '昨天学校发生了什么'，它说它不知道实时新闻，这让我明白了 AI 的知识是有期限的。讨论的时候我说'AI 永远代替不了真正的朋友'，大家都鼓掌了哈哈。技术很厉害，但有些东西是人所独有的。"
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lesson 9 -->
+        <div class="lesson-card" onclick="toggleLesson(this)">
+          <div class="lesson-header px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-xl bg-white/80 flex items-center justify-center text-xl font-black text-indigo-600 shadow-sm">09</span>
+              <div>
+                <h3 class="text-lg font-bold">AI 工具大比拼 —— 找到最适合你的</h3>
+                <p class="text-sm opacity-70">主流 AI 工具横向体验 · 选择指南</p>
+              </div>
+            </div>
+            <svg class="expand-icon w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </div>
+          <div class="lesson-body px-6">
+            <div class="pb-6 pt-2">
+              <div class="mb-4">
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="font-medium text-gray-700">⏱ 时间分配</span>
+                  <span class="text-gray-500">理论 30min + 实践 90min</span>
+                </div>
+                <div class="time-bar"><div class="time-fill" style="width:45%"></div></div>
+              </div>
+              <div class="grid md:grid-cols-2 gap-4 mb-4">
+                <div class="bg-gray-50 rounded-xl p-4">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2">📚 内容概要</h4>
+                  <ul class="text-sm text-gray-600 space-y-1.5">
+                    <li>• 国内外主流 AI 工具一览：聊天、绘画、写作、音乐</li>
+                    <li>• 不同工具的特点：哪个擅长什么</li>
+                    <li>• 免费版 vs 付费版：普通用户需要升级吗？</li>
+                    <li>• 怎么判断一个 AI 工具好不好用</li>
+                    <li>• 建立自己的 AI 工具箱</li>
+                  </ul>
+                </div>
+                <div class="bg-gradient-to-br from-indigo-50 to-violet-50 rounded-xl p-4 border border-indigo-100">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2 text-indigo-700">🛠 动手实践</h4>
+                  <div class="space-y-2">
+                    <div class="flex items-start gap-2">
+                      <span class="tool-tag mt-0.5">🛠 综合体验多款 AI 工具</span>
+                    </div>
+                    <p class="text-sm text-gray-700">工具测评：①用 3 个不同的 AI 聊天工具问同一个问题，对比回答质量 ②用 2 个不同的 AI 绘画工具画同一个主题，对比效果 ③制作一张"我的 AI 工具推荐表"，列出每个工具最适合用来做什么，分享给全班。</p>
+                  </div>
+                </div>
+              </div>
+              <div class="annotation p-4 rounded-r-xl">
+                <p class="text-sm text-gray-700 pl-6 relative z-10">
+                  <strong>🧑 中学生说：</strong>"我发现 ChatGPT 回答问题时比较严谨，豆包更接地气，即梦画图效果最好。做完这个对比之后，我建了一个自己的'AI 工具箱'书签栏，以后需要什么就找对应的工具，效率超高！"
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lesson 10 -->
+        <div class="lesson-card" onclick="toggleLesson(this)">
+          <div class="lesson-header px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-xl bg-white/80 flex items-center justify-center text-xl font-black text-indigo-600 shadow-sm">10</span>
+              <div>
+                <h3 class="text-lg font-bold">我的 AI 作品展 —— 期末创意展示</h3>
+                <p class="text-sm opacity-70">综合实践 · 成果展示与反思</p>
+              </div>
+            </div>
+            <svg class="expand-icon w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </div>
+          <div class="lesson-body px-6">
+            <div class="pb-6 pt-2">
+              <div class="mb-4">
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="font-medium text-gray-700">⏱ 时间分配</span>
+                  <span class="text-gray-500">理论 20min + 实践 100min</span>
+                </div>
+                <div class="time-bar"><div class="time-fill" style="width:50%"></div></div>
+              </div>
+              <div class="grid md:grid-cols-2 gap-4 mb-4">
+                <div class="bg-gray-50 rounded-xl p-4">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2">📚 内容概要</h4>
+                  <ul class="text-sm text-gray-600 space-y-1.5">
+                    <li>• 回顾 10 节课：我学会了什么？</li>
+                    <li>• AI 能帮我，但不能代替我思考</li>
+                    <li>• 策划一个小型 AI 创意作品</li>
+                    <li>• 上台展示的技巧：自信、清晰、有互动</li>
+                    <li>• 课程反思：AI 时代，我该怎么学习？</li>
+                  </ul>
+                </div>
+                <div class="bg-gradient-to-br from-indigo-50 to-violet-50 rounded-xl p-4 border border-indigo-100">
+                  <h4 class="font-semibold mb-2 flex items-center gap-2 text-indigo-700">🛠 动手实践</h4>
+                  <div class="space-y-2">
+                    <div class="flex items-start gap-2">
+                      <span class="tool-tag mt-0.5">🛠 综合运用所有学过的 AI 工具</span>
+                    </div>
+                    <p class="text-sm text-gray-700">期末作品展：选择一个你感兴趣的主题（如"我的理想高中""保护海洋计划""一本 AI 绘本"），综合使用 AI 对话、绘画、音乐、PPT 等工具，创作一件作品。可以是电子作品集、短视频、PPT 演讲或创意海报，在班级里展示并讲述你的创作过程。</p>
+                  </div>
+                </div>
+              </div>
+              <div class="annotation p-4 rounded-r-xl">
+                <p class="text-sm text-gray-700 pl-6 relative z-10">
+                  <strong>🧑 中学生说：</strong>"我做了一个'十年后的我'项目，用 AI 画了理想职业的场景、写了自我介绍、还做了一份 PPT。展示的时候我跟同学说：'AI 帮我实现了想象，但想象本身是我自己的。'这 10 节课让我从害怕 AI 变成了会用地使用它。"
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+<!-- Footer -->
+    <footer class="mt-16 text-center pb-8">
+      <div class="course-card p-8">
+        <h3 class="text-xl font-bold mb-4">💡 课程使用建议</h3>
+        <div class="grid md:grid-cols-3 gap-6 text-left">
+          <div class="bg-gray-50 rounded-xl p-4">
+            <h4 class="font-semibold mb-2 text-amber-600">👨‍🏫 教师端</h4>
+            <p class="text-sm text-gray-600">建议课前提前测试所有 AI 工具的可用性，准备备用方案。理论讲解控制在 40 分钟以内，确保充足的实践时间。鼓励学生在实践中发现问题、提出问题。</p>
+          </div>
+          <div class="bg-gray-50 rounded-xl p-4">
+            <h4 class="font-semibold mb-2 text-blue-600">👨‍👩‍👧 家长端</h4>
+            <p class="text-sm text-gray-600">课程无需编程基础，但需要学生具备基本的电脑操作能力。建议家长关注孩子的 AI 使用习惯，引导批判性思维，而非无条件接受 AI 输出。</p>
+          </div>
+          <div class="bg-gray-50 rounded-xl p-4">
+            <h4 class="font-semibold mb-2 text-green-600">⚙️ 技术准备</h4>
+            <p class="text-sm text-gray-600">需准备可联网的电脑或平板，建议使用 Chrome/Edge 浏览器。部分工具需注册账号（可用学校统一邮箱）。所有推荐工具均有免费版本，满足课程需求。</p>
+          </div>
+        </div>
+        <p class="text-sm text-gray-400 mt-6">© AI 启蒙课程大纲 · 专为 9-15 岁青少年设计 · 持续更新中</p>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    function switchTab(theme) {
+      document.body.setAttribute('data-theme', theme);
+      const primaryContent = document.getElementById('content-primary');
+      const secondaryContent = document.getElementById('content-secondary');
+      const primaryTab = document.getElementById('tab-primary');
+      const secondaryTab = document.getElementById('tab-secondary');
+
+      if (theme === 'primary') {
+        primaryContent.classList.remove('hidden');
+        secondaryContent.classList.add('hidden');
+        primaryTab.classList.add('active');
+        secondaryTab.classList.remove('active');
+      } else {
+        primaryContent.classList.add('hidden');
+        secondaryContent.classList.remove('hidden');
+        primaryTab.classList.remove('active');
+        secondaryTab.classList.add('active');
+      }
+
+      // Re-trigger animations for visible content
+      const visibleCards = document.querySelectorAll('#content-' + theme + ' .animate-in');
+      visibleCards.forEach(card => {
+        card.style.animation = 'none';
+        card.offsetHeight; // trigger reflow
+        card.style.animation = '';
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleLesson(card) {
+      // Close other expanded cards in the same section for cleaner UX
+      const section = card.closest('[id^="content-"]');
+      const allCards = section.querySelectorAll('.lesson-card.expanded');
+      allCards.forEach(c => {
+        if (c !== card) c.classList.remove('expanded');
+      });
+      card.classList.toggle('expanded');
+    }
+
+    // Initialize first few cards as expanded for demo
+    document.addEventListener('DOMContentLoaded', () => {
+      const firstSection = document.getElementById('content-primary');
+      const firstCard = firstSection.querySelector('.lesson-card');
+      if (firstCard) firstCard.classList.add('expanded');
+    });
+  </script>
+
+</body>
+</html>
